@@ -230,7 +230,7 @@ The default local address is `http://localhost:8080`.
 
 ## Testing
 
-Endpoint testing is pending. Suggested Postman test order:
+Endpoint testing. Suggested Postman test order:
 
 1. Register a new user; check invalid and duplicate input.
 2. Login with valid and invalid credentials.
@@ -239,8 +239,6 @@ Endpoint testing is pending. Suggested Postman test order:
 5. Test market lookup, search, cached prices and refresh.
 6. Check invalid symbols, upstream failures and rate limits.
 7. Test concurrent wallet requests and rollback behavior.
-
-Automated unit and integration tests are planned using JUnit, Mockito and Spring Boot testing tools.
 
 ## Security and limitations
 
