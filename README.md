@@ -253,8 +253,8 @@ Automated unit and integration tests are planned using JUnit, Mockito and Spring
 
 ## Future roadmap
 
-- [ ] Complete endpoint testing
-- [ ] Add unit and integration tests
+<!-- - [ ] Complete endpoint testing -->
+<!-- - [ ] Add unit and integration tests -->
 - [ ] Implement buy/sell orders and portfolio management
 - [ ] Improve security and external API rate limiting
 - [ ] Integrate Redis for shared caching
