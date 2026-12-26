@@ -22,12 +22,10 @@ public class MarketDataService {
         this.restClient = marketDataRestClient;
     }
 
-    // Fetch stock details directly from IndianAPI
     public StockMarketResponse getStockData(String name) {
         return getStockData(name, null);
     }
 
-    // Fetch stock details with configured default symbol
     public StockMarketResponse getStockData(
             String name,
             String defaultSymbol) {
@@ -54,10 +52,8 @@ public class MarketDataService {
                     "Market provider returned empty data"
             );
         }
-
         Map<String, Object> currentPrice =
                 (Map<String, Object>) response.get("currentPrice");
-
         Map<String, Object> stockDetails =
                 (Map<String, Object>) response.get("stockDetailsReusableData");
 
@@ -65,7 +61,6 @@ public class MarketDataService {
 
         stock.setStockName(name);
 
-        // Use configured symbol if available
         if (defaultSymbol != null && !defaultSymbol.isBlank()) {
             stock.setSymbol(defaultSymbol);
         } else {
@@ -79,7 +74,6 @@ public class MarketDataService {
 
         if (stockDetails != null) {
             stock.setPreviousClose(toDouble(stockDetails.get("close")));
-
             stock.setChangePercentage(
                     toDouble(stockDetails.get("percentChange"))
             );
@@ -98,7 +92,7 @@ public class MarketDataService {
         return stock;
     }
 
-    // Search only Equity stocks
+    // Filter for Equity stocks
     public List<StockSearchResponse> searchStocks(String query) {
 
         List<StockSearchResponse> stocks = restClient.get()
@@ -108,7 +102,6 @@ public class MarketDataService {
                         .build())
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<StockSearchResponse>>() {});
-
         if (stocks == null) {
             return List.of();
         }
@@ -121,11 +114,9 @@ public class MarketDataService {
 
     // Convert API values into Double
     private Double toDouble(Object value) {
-
         if (value == null) {
             return null;
         }
-
         return Double.parseDouble(value.toString());
     }
 }

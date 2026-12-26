@@ -9,6 +9,6 @@ public class TestController {
 
     @GetMapping("/api/test/protected")
     public String protectedEndpoint() {
-        return "JWT Authentication Succes   sful!";
+        return "JWT Authentication Successful!";
     }
 }

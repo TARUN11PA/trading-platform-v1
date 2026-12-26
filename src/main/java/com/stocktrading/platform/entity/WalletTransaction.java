@@ -22,6 +22,7 @@ public class WalletTransaction {
     @JoinColumn(name = "wallet_id", nullable = false)
     private Wallet wallet;
 
+    // very important // same order can be placed and cancel__ __  refund
     @ManyToOne
     @JoinColumn(name = "order_id")
     private TradeOrder tradeOrder;

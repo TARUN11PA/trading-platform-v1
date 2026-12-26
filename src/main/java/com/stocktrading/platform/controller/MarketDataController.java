@@ -36,7 +36,7 @@ public class MarketDataController {
         this.marketPriceScheduler = marketPriceScheduler;
     }
 
-    // Fetch stock details directly from IndianAPI
+    // Fetch stock details directly from IndianAPI//  working
     @GetMapping("/stock")
     public StockMarketResponse getStockData(
             @RequestParam String name) {

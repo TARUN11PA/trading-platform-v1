@@ -11,11 +11,12 @@ import java.util.Optional;
 
 public interface WalletRepository extends JpaRepository<Wallet, Long> {
 
+    // while retrieving the balance to show
     Optional<Wallet> findByUser_Email(String email);
 
+
+    // use of Lock - very imp to avoid discrepancy
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT w FROM Wallet w WHERE w.user.email = :email")
-    Optional<Wallet> findByUserEmailForUpdate(
-            @Param("email") String email
-    );
+    Optional<Wallet> findByUserEmailForUpdate(@Param("email") String email);
 }

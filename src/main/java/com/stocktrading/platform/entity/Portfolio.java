@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+// used to update value in existing row if exist with the same user id and stock id
 @Table(
         uniqueConstraints = {
                 @UniqueConstraint(columnNames = {"user_id", "stock_id"})
@@ -21,9 +22,11 @@ public class Portfolio {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+   //******
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
 
     @ManyToOne
     @JoinColumn(name = "stock_id", nullable = false)

@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface WalletTransactionRepository
         extends JpaRepository<WalletTransaction, Long> {
-
+//
     List<WalletTransaction> findByWallet_IdOrderByCreatedAtDesc(
             Long walletId
     );

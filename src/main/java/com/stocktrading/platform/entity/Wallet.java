@@ -17,7 +17,7 @@ public class Wallet {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    // one to one // one user can have one wallet only
     @OneToOne
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;

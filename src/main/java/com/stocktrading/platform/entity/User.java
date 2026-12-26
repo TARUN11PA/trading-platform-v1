@@ -1,6 +1,7 @@
 
 package com.stocktrading.platform.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.stocktrading.platform.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,6 +26,8 @@ public class User {
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
+    //improvement
+    @JsonIgnore
     @Column(nullable = false)
     private String password;
 
