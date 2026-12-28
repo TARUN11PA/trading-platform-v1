@@ -5,8 +5,8 @@ import lombok.Data;
 @Data
 public class StockMarketResponse {
 
-    private String stockName;
-    private String symbol;
+    private String stockName;//
+    private String symbol;//
 
     private Double nsePrice;
     private Double bsePrice;

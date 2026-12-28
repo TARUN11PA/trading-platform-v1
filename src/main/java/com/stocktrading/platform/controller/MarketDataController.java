@@ -36,9 +36,10 @@ public class MarketDataController {
         this.marketPriceScheduler = marketPriceScheduler;
     }
 
-    // Fetch stock details directly from IndianAPI//  working
+    // Fetch stock details directly from IndianAPI
     @GetMapping("/stock")
-    public StockMarketResponse getStockData( @RequestParam String name ) {
+    public StockMarketResponse getStockData(
+            @RequestParam String name) {
 
         if (name == null || name.isBlank()) {
             throw new ResponseStatusException(
@@ -46,6 +47,7 @@ public class MarketDataController {
                     "Stock name cannot be empty"
             );
         }
+
         return marketDataService.getStockData(name.trim());
     }
 
